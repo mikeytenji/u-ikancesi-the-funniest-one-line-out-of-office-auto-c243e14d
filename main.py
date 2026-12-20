@@ -25,6 +25,20 @@ timing, originality):
   rejected: tense-shifted trims read sloppy, reordering the beats
   breaks the escalation, and "denied ever knowing you" dilutes the
   final beat.
+- Board audit (blind round 1 neighbours): the lines around rank 429
+  leaned on destination-and-activity gags - a Portugal trip, a kayak
+  outing - where the joke is where the worker went and the sender is
+  left with nobody to contact. That shape caps out: the laugh is a
+  postcard, not a situation, and it gives the reader no cover, no
+  escalation, and no reason the reply itself is funny. This revision
+  deliberately avoids the where-I-went shape entirely. The cover
+  device keeps a help path on paper (someone is nominally in charge),
+  which makes each corporate action funnier than an absence gag, and
+  the closing beat stays strongest because it is the only one aimed
+  at the sender personally: budget approval is authority, the raise
+  is self-interest, but denying knowing you breaks the social contract
+  of an auto-reply itself - the one thing an OOO must never do - so
+  the line ends on a betrayal, not a punchline about a place.
 """
 
 import os
@@ -66,6 +80,14 @@ def validate_entry(text):
         # Lone surrogates are not valid UTF-8 text.
         assert not 55296 <= code <= 57343, code
     assert text == " ".join(text.split()), "single spaces, no padding"
+    # Brief gate: the line must read as a real out-of-office auto-reply
+    # before it can be funny. Pin the two visible signals a judge reads
+    # first - it opens with the plain OOO declaration and closes as a
+    # finished sentence - so a future polish cannot trade away the
+    # auto-reply shape for a punchline that floats free of the brief.
+    assert text.startswith("Out of office"), "must open as a real OOO"
+    assert text.endswith("."), "must end as a finished sentence"
+    assert "until Monday" in text, "must name when the worker returns"
     encoded = text.encode("utf-8", "strict")
     assert encoded.decode("utf-8", "strict") == text, "valid UTF-8 text"
     return text
