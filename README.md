@@ -7,15 +7,21 @@
 Entry for the make.fun bounty "The Funniest One-Line Out-of-Office Auto-Reply":
 https://make.fun/bounty/u-ikancesi-the-funniest-one-line-out-of-office-auto-c243e14d
 
-> Out of office until Monday. This auto-reply is the hardest I'll work all week, and I wrote it yesterday.
+> Out of office until Monday. My cover is a Magic 8-Ball in a blazer; it has approved the budget, asked for a raise, and denied knowing you.
 
-The line was picked by pairwise elimination from 48 candidates across eight
-comedy mechanisms, judged on the brief in order: it reads as a real worker
-auto-reply first (out of office, back Monday), then lands one meta turn —
-the message the sender is holding is the hardest work of the week — and
-ends on the strongest word, "yesterday", so the absence is already total
-before the sentence finishes. Shorter variants were tested and rejected for
-weakening the real-OOO read or softening the final beat.
+The line is the round-1 revision: the first entry's single clever meta twist
+ranked 429 of 2434 in the blind round, earning a polite smile instead of a
+laugh, so the mechanism was replaced rather than polished. It still reads as
+a real worker auto-reply first (out of office, back Monday, cover named),
+but the cover is a Magic 8-Ball in a blazer, so the laugh lands on the image
+mid-sentence. Three corporate actions then escalate in one breath — approved
+the budget, asked for a raise, denied knowing you — ending on the strongest
+beat, a roast aimed at the sender. It won a five-finalist pairwise
+round-robin judged on the brief in order (real OOO, instant laugh,
+punchiness, timing, originality), beating a stapler-armed Kevin, a
+manager-manager-priest escalation ladder, a cat answering email with her
+butt, and a fishing feud with one specific duck; polish variants were
+tested and rejected for breaking the escalation or diluting the final beat.
 
 `main.py` writes that single line to `entry.txt` in the output directory
 (`MAKEFUN_OUTPUT_DIR`, default `/output`), self-checking the competition

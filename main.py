@@ -1,26 +1,35 @@
 #!/usr/bin/env python3
 """The Funniest One-Line Out-of-Office Auto-Reply - make.fun bounty entry.
 
-Design notes (winner of a 48-line pairwise elimination tournament judged
-on the brief, in order: reads as a real worker OOO, instant laugh,
-punchiness ending on the strongest beat, setup-turn timing, originality):
-- It opens as a plain, real auto-reply: out of office until Monday, with
-  a return day a sender can act on. No joke-first framing to fail the
-  first criterion.
-- The subject is the message itself. The reader is holding the hardest
-  work of the week, which makes the meta turn specific to this exact
-  email instead of a stock away-message image.
-- One setup, one turn, and the punch is the final word: yesterday. The
-  hardest work is already done, so the absence is total before the
-  sentence even ends.
-- Shorter variants were tested and rejected: dropping "of office"
-  weakens the real-OOO read, "reply" loses the auto-reply specificity,
-  and "scheduled" lands softer than the speakable "wrote".
+Design notes (round-1 revision, winner of a five-finalist pairwise
+round-robin judged on the brief, in order: reads as a real worker OOO,
+instant laugh, punchiness ending on the strongest beat, setup-turn
+timing, originality):
+- The first entry ("This auto-reply is the hardest I'll work all week,
+  and I wrote it yesterday") scored rank 429 of 2434 in blind round 1:
+  one clever meta twist earns a polite smile, not a laugh. The revision
+  changes mechanism entirely instead of polishing a losing shape.
+- It still opens as a plain, real auto-reply and names a cover, so the
+  first criterion holds, but the cover is a Magic 8-Ball in a blazer:
+  the laugh lands mid-sentence on the image, before any turn.
+- Three corporate actions escalate in one breath - approved the budget
+  (authority), asked for a raise (self-interest), denied knowing you
+  (personal) - so the strongest beat is last and it hits the sender,
+  not just the situation.
+- It beat the other finalists telak: Kevin with a stapler and zero
+  context (familiar incompetent-coworker archetype, callback ending
+  that never touches the sender), the manager-manager-priest ladder
+  (most real-OOO shape but a recognised meme with one punch), the cat
+  answering email with her butt (stock cat-on-keyboard), and the duck
+  feud (no help path for the sender). Polish variants were tested and
+  rejected: tense-shifted trims read sloppy, reordering the beats
+  breaks the escalation, and "denied ever knowing you" dilutes the
+  final beat.
 """
 
 import os
 
-ENTRY = "Out of office until Monday. This auto-reply is the hardest I'll work all week, and I wrote it yesterday."
+ENTRY = "Out of office until Monday. My cover is a Magic 8-Ball in a blazer; it has approved the budget, asked for a raise, and denied knowing you."
 
 
 def output_dir():
