@@ -18,5 +18,9 @@ before the sentence finishes. Shorter variants were tested and rejected for
 weakening the real-OOO read or softening the final beat.
 
 `main.py` writes that single line to `entry.txt` in the output directory
-(`MAKEFUN_OUTPUT_DIR`, default `/output`), self-checking the gate first:
-UTF-8 text of 1 to 200 characters, one line, not only whitespace.
+(`MAKEFUN_OUTPUT_DIR`, default `/output`), self-checking the competition
+gate on the raw entry first, with nothing stripped or normalised away
+before it is measured: strict UTF-8 text of 1 to 200 characters, one
+line, not only whitespace, no leading or trailing whitespace, and no
+control characters (C0, DEL, or C1, checked by code point) or Unicode
+line/paragraph separators.

@@ -33,13 +33,37 @@ def output_dir():
     return out
 
 
-def main():
-    text = ENTRY.strip()
+def validate_entry(text):
+    # Competition gate, checked on the raw entry with nothing stripped or
+    # normalised away first, so a padded or padded-out line cannot slip
+    # through by being cleaned up before it is measured.
+    assert isinstance(text, str), "entry must be text"
     assert 1 <= len(text) <= 200, len(text)
-    assert chr(10) not in text and chr(13) not in text, "one line only"
-    assert text == " ".join(text.split()), "single spaces, no padding"
     assert any(not ch.isspace() for ch in text), "not whitespace only"
-    text.encode("utf-8")
+    assert not text[0].isspace(), "no leading whitespace"
+    assert not text[-1].isspace(), "no trailing whitespace"
+    assert text == text.strip(), "no leading or trailing whitespace"
+    for ch in text:
+        code = ord(ch)
+        # Reject every control character by code point: C0 controls
+        # (which include the line feed and carriage return that would
+        # break the one-line rule), DEL, and the C1 control range.
+        assert code >= 32, code
+        assert code != 127, code
+        assert not 128 <= code <= 159, code
+        # Unicode line and paragraph separators also end a line even
+        # though they are not ASCII controls.
+        assert code not in (8232, 8233), code
+        # Lone surrogates are not valid UTF-8 text.
+        assert not 55296 <= code <= 57343, code
+    assert text == " ".join(text.split()), "single spaces, no padding"
+    encoded = text.encode("utf-8", "strict")
+    assert encoded.decode("utf-8", "strict") == text, "valid UTF-8 text"
+    return text
+
+
+def main():
+    text = validate_entry(ENTRY)
     out = output_dir()
     os.makedirs(out, exist_ok=True)
     path = os.path.join(out, "entry.txt")
