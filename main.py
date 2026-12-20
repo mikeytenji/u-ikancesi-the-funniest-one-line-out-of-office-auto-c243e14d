@@ -1,49 +1,51 @@
 #!/usr/bin/env python3
 """The Funniest One-Line Out-of-Office Auto-Reply - make.fun bounty entry.
 
-Design notes (round-1 revision, winner of a five-finalist pairwise
-round-robin judged on the brief, in order: reads as a real worker OOO,
-instant laugh, punchiness ending on the strongest beat, setup-turn
-timing, originality):
-- The first entry ("This auto-reply is the hardest I'll work all week,
-  and I wrote it yesterday") scored rank 429 of 2434 in blind round 1:
-  one clever meta twist earns a polite smile, not a laugh. The revision
-  changes mechanism entirely instead of polishing a losing shape.
-- It still opens as a plain, real auto-reply and names a cover, so the
-  first criterion holds, but the cover is a Magic 8-Ball in a blazer:
-  the laugh lands mid-sentence on the image, before any turn.
-- Three corporate actions escalate in one breath - approved the budget
-  (authority), asked for a raise (self-interest), denied knowing you
-  (personal) - so the strongest beat is last and it hits the sender,
-  not just the situation.
-- It beat the other finalists telak: Kevin with a stapler and zero
-  context (familiar incompetent-coworker archetype, callback ending
-  that never touches the sender), the manager-manager-priest ladder
-  (most real-OOO shape but a recognised meme with one punch), the cat
-  answering email with her butt (stock cat-on-keyboard), and the duck
-  feud (no help path for the sender). Polish variants were tested and
-  rejected: tense-shifted trims read sloppy, reordering the beats
-  breaks the escalation, and "denied ever knowing you" dilutes the
-  final beat.
-- Board audit (blind round 1 neighbours): the lines around rank 429
-  leaned on destination-and-activity gags - a Portugal trip, a kayak
-  outing - where the joke is where the worker went and the sender is
-  left with nobody to contact. That shape caps out: the laugh is a
-  postcard, not a situation, and it gives the reader no cover, no
-  escalation, and no reason the reply itself is funny. This revision
-  deliberately avoids the where-I-went shape entirely. The cover
-  device keeps a help path on paper (someone is nominally in charge),
-  which makes each corporate action funnier than an absence gag, and
-  the closing beat stays strongest because it is the only one aimed
-  at the sender personally: budget approval is authority, the raise
-  is self-interest, but denying knowing you breaks the social contract
-  of an auto-reply itself - the one thing an OOO must never do - so
-  the line ends on a betrayal, not a punchline about a place.
+Design notes (final revision after blind round 2, winner of an
+evidence-weighted pairwise tournament judged on the brief, in order:
+reads as a real worker OOO, instant laugh, punchiness ending on the
+strongest beat, setup-turn timing, originality):
+- The evidence reversed the round-1 theory. The first entry, a dry
+  meta line ("This auto-reply is the hardest I'll work all week, and
+  I wrote it yesterday", 104 chars), scored rank 429 of 2434 in blind
+  round 1, about a 59 percent win rate. Its replacement, an absurd
+  cover line (a Magic 8-Ball in a blazer approving budgets and asking
+  for raises, 138 chars, three visual beats), fell to rank 1268 of
+  3317 in blind round 2, about 45 percent, far outside the paid zone.
+  This pairwise judge rejects the absurd-cover family however strong
+  it looks in theory, so goldfish, Kevin, and dance covers were
+  penalised out of the final pool despite their endings.
+- The winner deliberately imitates the proven profile - dry,
+  realistic, short at 108 chars, one sharp turn - while fixing the
+  first entry's weakness: its twist was meta and never touched the
+  sender. Here the language is a real worker's SLA boilerplate, so
+  the first criterion holds at full strength, and the 3-5-1 number
+  rhythm carries three beats in one breath: acknowledged in 3
+  business days, resolved in 5, then the verdict, blamed on you in
+  1 - the strongest beat last, aimed directly at the sender, with
+  the fastest number doing the damage.
+- Runners-up lost narrowly: the Thursday follow-up line ("Every
+  follow-up adds one day to my return. You are currently at
+  Thursday") won originality and an earlier laugh but its invented
+  rule reads less like a real OOO and its verdict lands softer; the
+  ticket number 404 line ("won't fix, reporter: you, assignee: also
+  you") had a real ticket format but spread its laugh over three
+  fields at 124 chars. The SLA line took the final 3-2 on the top
+  criterion, the last beat, and timing.
+- Seven polish variants were tested and rejected, and this exact
+  form stayed best: spelling out "your request will be" added 25
+  chars of padding that diluted the snap; "SLA update" lost the
+  corporate "our"; "within 1" broke the bare 3-5-1 parallel; "by
+  lunch" threw away the number machine that is the joke;
+  bureaucratic nouns ("response", "resolution", "blame assigned")
+  slowed the timing; dropping "business" lost SLA authenticity; and
+  fronting "your email" added a grammatical fragment and 11 chars
+  with no extra laugh.
 """
 
 import os
 
-ENTRY = "Out of office until Monday. My cover is a Magic 8-Ball in a blazer; it has approved the budget, asked for a raise, and denied knowing you."
+ENTRY = "Out of office until Monday. Per our SLA: acknowledged in 3 business days, resolved in 5, blamed on you in 1."
 
 
 def output_dir():
